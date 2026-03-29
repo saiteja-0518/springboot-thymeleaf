@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thymeleaf Form Example</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 40px;
+            color: #333;
+        }
+        .even-row{
+        color:cyan;
+        background-color:red;
+        }
+        .odd-row{
+        color:white;
+        background-color:blue;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #222;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px; /* spacing between fields */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+            box-sizing: border-box; /* prevents overflow */
+        }
+
+        input[type="text"]:focus {
+            border: 1px solid #4a90e2;
+            box-shadow: 0 0 6px rgba(74, 144, 226, 0.3);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: red;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #357ABD;
+        }
+       
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background: green;
+            color: white;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #eaf3ff;
+        }
+    </style>
+</head>
+<body>
+    <h2>Enter Student Details</h2>
+
+    <form th:action="@{/}" th:object="${student}" method="POST">
+        <input type="text" th:field="*{name}" placeholder="Enter your name" required />
+        <input type="text" th:field="*{branch}" placeholder="Enter your branch" required />
+        <input type="text" th:field="*{city}" placeholder="Enter your city" required />
+        <input type="submit" value="Submit" />
+    </form>
+
+    <hr/>
+
+    <h3>Submitted Records</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>City</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="s : ${students}">
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.branch}"></td>
+                <td th:text="${s.city}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
